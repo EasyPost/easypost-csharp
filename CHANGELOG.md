@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Next Release
+## v7.13.2 (2026-11-30)
 
 - Fixes `GetNextPage` sending both `before_id` and `after_id` (which the API rejects) when the original `All` call used `AfterId`, and `before_id` with `after_id` on the next batch page
 
