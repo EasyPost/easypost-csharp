@@ -87,6 +87,7 @@ namespace EasyPost.Models.API
         {
             Parameters.Refund.All parameters = Filters != null ? (Parameters.Refund.All)Filters : new Parameters.Refund.All();
 
+            parameters.AfterId = null;
             parameters.BeforeId = entries.Last().Id;
 
             if (pageSize != null)

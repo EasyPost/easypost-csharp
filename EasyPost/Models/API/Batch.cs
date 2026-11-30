@@ -115,6 +115,7 @@ namespace EasyPost.Models.API
             Parameters.Batch.All parameters = Filters != null ? (Parameters.Batch.All)Filters : new Parameters.Batch.All();
 
             // TODO: Batches get returned in reverse order from everything else (oldest first instead of newest first), so this needs to be "after_id" instead of "before_id"
+            parameters.BeforeId = null;
             parameters.AfterId = entries.Last().Id;
 
             if (pageSize != null)

@@ -175,6 +175,7 @@ namespace EasyPost.Models.API
         {
             Parameters.Claim.All parameters = Filters != null ? (Parameters.Claim.All)Filters : new Parameters.Claim.All();
 
+            parameters.AfterId = null;
             parameters.BeforeId = entries.Last().Id;
 
             if (pageSize != null)
