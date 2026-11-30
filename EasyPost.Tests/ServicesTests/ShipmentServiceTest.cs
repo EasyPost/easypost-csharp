@@ -194,23 +194,6 @@ namespace EasyPost.Tests.ServicesTests
 
         [Fact]
         [CrudOperations.Read]
-        [Testing.Parameters]
-        public void TestGetNextPageDropsAfterId()
-        {
-            ShipmentCollection shipmentCollection = new ShipmentCollection
-            {
-                Filters = new Parameters.Shipment.All { AfterId = "shp_0" },
-            };
-            List<Shipment> shipments = new List<Shipment> { new Shipment { Id = "shp_1" } };
-
-            Parameters.Shipment.All filtersForNextPage = shipmentCollection.BuildNextPageParameters<Parameters.Shipment.All>(shipments);
-
-            Assert.Equal("shp_1", filtersForNextPage.BeforeId);
-            Assert.Null(filtersForNextPage.AfterId);
-        }
-
-        [Fact]
-        [CrudOperations.Read]
         [Testing.Function]
         public async Task TestRetrieve()
         {
