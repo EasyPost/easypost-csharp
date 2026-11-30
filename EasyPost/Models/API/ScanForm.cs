@@ -99,6 +99,7 @@ namespace EasyPost.Models.API
         {
             Parameters.ScanForm.All parameters = Filters != null ? (Parameters.ScanForm.All)Filters : new Parameters.ScanForm.All();
 
+            parameters.AfterId = null;
             parameters.BeforeId = entries.Last().Id;
 
             if (pageSize != null)

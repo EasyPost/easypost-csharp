@@ -235,6 +235,7 @@ namespace EasyPost.Models.API
         {
             Parameters.Shipment.All parameters = Filters != null ? (Parameters.Shipment.All)Filters : new Parameters.Shipment.All();
 
+            parameters.AfterId = null;
             parameters.BeforeId = entries.Last().Id;
 
             if (pageSize != null)

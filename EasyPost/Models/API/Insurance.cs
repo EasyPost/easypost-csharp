@@ -117,6 +117,7 @@ namespace EasyPost.Models.API
         {
             Parameters.Insurance.All parameters = Filters != null ? (Parameters.Insurance.All)Filters : new Parameters.Insurance.All();
 
+            parameters.AfterId = null;
             parameters.BeforeId = entries.Last().Id;
 
             if (pageSize != null)
