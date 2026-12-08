@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v7.14.0 (2026-12-08)
+
+- Adds `CommerceType` property to the `Options` API model (closes [682](https://github.com/EasyPost/easypost-csharp/issues/682))
+
 ## v7.13.2 (2026-11-30)
 
 - Fixes `GetNextPage` sending both `before_id` and `after_id` (which the API rejects) when the original `All` call used `AfterId`, and `before_id` with `after_id` on the next batch page
