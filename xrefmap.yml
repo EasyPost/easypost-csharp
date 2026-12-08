@@ -5662,6 +5662,19 @@ references:
   isSpec: "True"
   fullName: EasyPost.Models.API.Options.CodMethod
   nameWithType: Options.CodMethod
+- uid: EasyPost.Models.API.Options.CommerceType
+  name: CommerceType
+  href: api/EasyPost.Models.API.Options.html#EasyPost_Models_API_Options_CommerceType
+  commentId: P:EasyPost.Models.API.Options.CommerceType
+  fullName: EasyPost.Models.API.Options.CommerceType
+  nameWithType: Options.CommerceType
+- uid: EasyPost.Models.API.Options.CommerceType*
+  name: CommerceType
+  href: api/EasyPost.Models.API.Options.html#EasyPost_Models_API_Options_CommerceType_
+  commentId: Overload:EasyPost.Models.API.Options.CommerceType
+  isSpec: "True"
+  fullName: EasyPost.Models.API.Options.CommerceType
+  nameWithType: Options.CommerceType
 - uid: EasyPost.Models.API.Options.CommercialInvoiceFormat
   name: CommercialInvoiceFormat
   href: api/EasyPost.Models.API.Options.html#EasyPost_Models_API_Options_CommercialInvoiceFormat
