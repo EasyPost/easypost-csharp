@@ -133,6 +133,13 @@ namespace EasyPost.Models.API
         [JsonProperty("cod_method")]
         public string? CodMethod { get; set; }
 
+        /// <summary>
+        ///     The type of transaction for the <see cref="Shipment"/>: "B2B", "B2C", "C2B" or "C2C".
+        ///     Required by some carriers for EU-bound shipments.
+        /// </summary>
+        [JsonProperty("commerce_type")]
+        public string? CommerceType { get; set; }
+
         [JsonProperty("commercial_invoice_format")]
         public string? CommercialInvoiceFormat { get; set; }
 
