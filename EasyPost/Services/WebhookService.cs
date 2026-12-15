@@ -86,7 +86,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The <see cref="Webhook"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Webhook> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Webhook>(Method.Get, $"webhooks/{id}", cancellationToken);
+        public async Task<Webhook> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Webhook>(Method.Get, $"webhooks/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Enable a disabled <see cref="Webhook"/> or alter its secret.
@@ -99,7 +99,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Webhook> Update(string id, Dictionary<string, object>? parameters = null, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Webhook>(Method.Put, $"webhooks/{id}", cancellationToken, parameters);
+            return await RequestAsync<Webhook>(Method.Put, $"webhooks/{UrlPath.Segment(id)}", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Webhook> Update(string id, Parameters.Webhook.Update? parameters = null, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Webhook>(Method.Put, $"webhooks/{id}", cancellationToken, parameters?.ToDictionary());
+            return await RequestAsync<Webhook>(Method.Put, $"webhooks/{UrlPath.Segment(id)}", cancellationToken, parameters?.ToDictionary());
         }
 
         /// <summary>
@@ -124,7 +124,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>None.</returns>
         [CrudOperations.Delete]
-        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"webhooks/{id}", cancellationToken);
+        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"webhooks/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Validate a received webhook's HMAC signature.

@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using EasyPost._base;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 
 namespace EasyPost.Services
@@ -31,7 +32,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The retrieved <see cref="Rate"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Rate> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Rate>(Method.Get, $"rates/{id}", cancellationToken);
+        public async Task<Rate> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Rate>(Method.Get, $"rates/{UrlPath.Segment(id)}", cancellationToken);
 
         #endregion
     }

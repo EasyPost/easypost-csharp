@@ -6,6 +6,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -107,7 +108,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The retrieved <see cref="CarrierAccount"/>.</returns>
         [CrudOperations.Read]
-        public async Task<CarrierAccount> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<CarrierAccount>(Method.Get, $"carrier_accounts/{id}", cancellationToken);
+        public async Task<CarrierAccount> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<CarrierAccount>(Method.Get, $"carrier_accounts/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Update a <see cref="CarrierAccount"/>.
@@ -123,7 +124,7 @@ namespace EasyPost.Services
         {
             parameters = parameters.Wrap("carrier_account");
 
-            return await RequestAsync<CarrierAccount>(Method.Put, $"carrier_accounts/{id}", cancellationToken, parameters);
+            return await RequestAsync<CarrierAccount>(Method.Put, $"carrier_accounts/{UrlPath.Segment(id)}", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -137,7 +138,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<CarrierAccount> Update(string id, Parameters.CarrierAccount.AUpdate parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<CarrierAccount>(Method.Put, $"carrier_accounts/{id}", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<CarrierAccount>(Method.Put, $"carrier_accounts/{UrlPath.Segment(id)}", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -148,7 +149,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>None.</returns>
         [CrudOperations.Delete]
-        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"carrier_accounts/{id}", cancellationToken);
+        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"carrier_accounts/{UrlPath.Segment(id)}", cancellationToken);
 
         #endregion
     }

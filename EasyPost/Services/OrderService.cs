@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -63,7 +64,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>An <see cref="Order"/> object.</returns>
         [CrudOperations.Read]
-        public async Task<Order> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Order>(Method.Get, $"orders/{id}", cancellationToken);
+        public async Task<Order> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Order>(Method.Get, $"orders/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Purchase the <see cref="Shipment"/>s within an <see cref="Order"/>.
@@ -83,7 +84,7 @@ namespace EasyPost.Services
                 { "service", withService },
             };
 
-            return await RequestAsync<Order>(Method.Post, $"orders/{id}/buy", cancellationToken, parameters);
+            return await RequestAsync<Order>(Method.Post, $"orders/{UrlPath.Segment(id)}/buy", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -123,7 +124,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Order> Buy(string id, Parameters.Order.Buy parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Order>(Method.Post, $"orders/{id}/buy", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Order>(Method.Post, $"orders/{UrlPath.Segment(id)}/buy", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -136,7 +137,7 @@ namespace EasyPost.Services
         public async Task<Order> RefreshRates(string id, CancellationToken cancellationToken = default)
         {
             // TODO: Make consistent with Shipment, Pickup and Order: GetRates, RefreshRates, RegenerateRates?
-            return await RequestAsync<Order>(Method.Get, $"orders/{id}/rates", cancellationToken);
+            return await RequestAsync<Order>(Method.Get, $"orders/{UrlPath.Segment(id)}/rates", cancellationToken);
         }
 
         #endregion

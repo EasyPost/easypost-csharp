@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 
 namespace EasyPost.Services
@@ -35,7 +36,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>A <see cref="Report"/> objects.</returns>
         [CrudOperations.Create]
-        public async Task<Report> Create(string type, Dictionary<string, object>? parameters = null, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Post, $"reports/{type}", cancellationToken, parameters);
+        public async Task<Report> Create(string type, Dictionary<string, object>? parameters = null, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Post, $"reports/{UrlPath.Segment(type)}", cancellationToken, parameters);
 
         /// <summary>
         ///     Create a <see cref="Report"/>.
@@ -52,7 +53,7 @@ namespace EasyPost.Services
                 throw new MissingParameterError("Type");
             }
 
-            return await RequestAsync<Report>(Method.Post, $"reports/{parameters.Type}", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Report>(Method.Post, $"reports/{UrlPath.Segment(parameters.Type)}", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -66,7 +67,7 @@ namespace EasyPost.Services
         [CrudOperations.Read]
         public async Task<ReportCollection> All(string type, Dictionary<string, object>? parameters = null, CancellationToken cancellationToken = default)
         {
-            ReportCollection collection = await RequestAsync<ReportCollection>(Method.Get, $"reports/{type}", cancellationToken, parameters);
+            ReportCollection collection = await RequestAsync<ReportCollection>(Method.Get, $"reports/{UrlPath.Segment(type)}", cancellationToken, parameters);
             // Copy the report type into the dictionary before we store the dictionary in the collection
             parameters ??= new Dictionary<string, object>();
             parameters["type"] = type;
@@ -89,7 +90,7 @@ namespace EasyPost.Services
                 throw new MissingParameterError("Type");
             }
 
-            ReportCollection collection = await RequestAsync<ReportCollection>(Method.Get, $"reports/{parameters.Type}", cancellationToken, parameters.ToDictionary());
+            ReportCollection collection = await RequestAsync<ReportCollection>(Method.Get, $"reports/{UrlPath.Segment(parameters.Type)}", cancellationToken, parameters.ToDictionary());
             collection.Filters = parameters;
             return collection;
         }
@@ -115,7 +116,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The requested <see cref="Report"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Report> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Get, $"reports/{id}", cancellationToken);
+        public async Task<Report> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Get, $"reports/{UrlPath.Segment(id)}", cancellationToken);
 
         // TODO: Derive type from ID
 
@@ -128,7 +129,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The requested <see cref="Report"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Report> Retrieve(string type, string id, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Get, $"reports/{type}/{id}", cancellationToken);
+        public async Task<Report> Retrieve(string type, string id, CancellationToken cancellationToken = default) => await RequestAsync<Report>(Method.Get, $"reports/{UrlPath.Segment(type)}/{UrlPath.Segment(id)}", cancellationToken);
 
         #endregion
     }

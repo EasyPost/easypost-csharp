@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 
 namespace EasyPost.Services
@@ -159,7 +160,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>EasyPost.Address instance.</returns>
         [CrudOperations.Read]
-        public async Task<Address> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Address>(Method.Get, $"addresses/{id}", cancellationToken);
+        public async Task<Address> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Address>(Method.Get, $"addresses/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Verify an Address.
@@ -170,7 +171,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Address> Verify(string id, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Address>(Method.Get, $"addresses/{id}/verify", cancellationToken, rootElement: "address");
+            return await RequestAsync<Address>(Method.Get, $"addresses/{UrlPath.Segment(id)}/verify", cancellationToken, rootElement: "address");
         }
 
         #endregion

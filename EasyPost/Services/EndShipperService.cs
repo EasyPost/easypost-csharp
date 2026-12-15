@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using EasyPost._base;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -94,7 +95,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The <see cref="EndShipper"/>.</returns>
         [CrudOperations.Read]
-        public async Task<EndShipper> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<EndShipper>(Method.Get, $"end_shippers/{id}", cancellationToken);
+        public async Task<EndShipper> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<EndShipper>(Method.Get, $"end_shippers/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Update an <see cref="EndShipper"/>.
@@ -109,7 +110,7 @@ namespace EasyPost.Services
         {
             parameters = parameters.Wrap("address");
 
-            return await RequestAsync<EndShipper>(Method.Put, $"end_shippers/{id}", cancellationToken, parameters);
+            return await RequestAsync<EndShipper>(Method.Put, $"end_shippers/{UrlPath.Segment(id)}", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -123,7 +124,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<EndShipper> Update(string id, Parameters.EndShipper.Update parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<EndShipper>(Method.Put, $"end_shippers/{id}", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<EndShipper>(Method.Put, $"end_shippers/{UrlPath.Segment(id)}", cancellationToken, parameters.ToDictionary());
         }
 
         #endregion

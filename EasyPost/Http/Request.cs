@@ -47,6 +47,9 @@ namespace EasyPost.Http
             // store method for later use
             _method = method;
 
+            // reject an empty or dot segment (only an unencoded path parameter can produce one), which Uri would otherwise resolve
+            UrlPath.CheckSegments(endpoint);
+
             // build the request URL, then request message
             Uri url = new($"{domain}/{apiVersion.Value}/{endpoint}");
             _requestMessage = new HttpRequestMessage(_method.HttpMethod, url);
