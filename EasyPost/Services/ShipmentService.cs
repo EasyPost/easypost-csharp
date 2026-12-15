@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -105,7 +106,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The requested <see cref="Shipment"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Shipment> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Shipment>(Method.Get, $"shipments/{id}", cancellationToken);
+        public async Task<Shipment> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Shipment>(Method.Get, $"shipments/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Get the <see cref="SmartRate"/>s for a <see cref="Shipment"/>.
@@ -117,7 +118,7 @@ namespace EasyPost.Services
         [CrudOperations.Read]
         public async Task<List<SmartRate>> GetSmartRates(string id, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<List<SmartRate>>(Method.Get, $"shipments/{id}/smartrate", cancellationToken, rootElement: "result");
+            return await RequestAsync<List<SmartRate>>(Method.Get, $"shipments/{UrlPath.Segment(id)}/smartrate", cancellationToken, rootElement: "result");
         }
 
         /// <summary>
@@ -135,7 +136,7 @@ namespace EasyPost.Services
             {
                 { "planned_ship_date", plannedShipDate },
             };
-            return await RequestAsync<List<RateWithEstimatedDeliveryDate>>(Method.Get, $"shipments/{id}/smartrate/delivery_date", cancellationToken, parameters, "rates");
+            return await RequestAsync<List<RateWithEstimatedDeliveryDate>>(Method.Get, $"shipments/{UrlPath.Segment(id)}/smartrate/delivery_date", cancellationToken, parameters, "rates");
         }
 
         /// <summary>
@@ -149,7 +150,7 @@ namespace EasyPost.Services
         [CrudOperations.Read]
         public async Task<List<RateWithEstimatedDeliveryDate>> RetrieveEstimatedDeliveryDate(string id, Parameters.Shipment.RetrieveEstimatedDeliveryDate parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<List<RateWithEstimatedDeliveryDate>>(Method.Get, $"shipments/{id}/smartrate/delivery_date", cancellationToken, parameters.ToDictionary(), "rates");
+            return await RequestAsync<List<RateWithEstimatedDeliveryDate>>(Method.Get, $"shipments/{UrlPath.Segment(id)}/smartrate/delivery_date", cancellationToken, parameters.ToDictionary(), "rates");
         }
 
         /// <summary>
@@ -167,7 +168,7 @@ namespace EasyPost.Services
             {
                 { "desired_delivery_date", desiredDeliveryDate },
             };
-            return await RequestAsync<List<RecommendShipDateForShipmentResult>>(Method.Get, $"shipments/{id}/smartrate/precision_shipping", cancellationToken, parameters, "rates");
+            return await RequestAsync<List<RecommendShipDateForShipmentResult>>(Method.Get, $"shipments/{UrlPath.Segment(id)}/smartrate/precision_shipping", cancellationToken, parameters, "rates");
         }
 
         /// <summary>
@@ -199,7 +200,7 @@ namespace EasyPost.Services
                 parameters.Add("end_shipper_id", endShipperId);
             }
 
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/buy", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/buy", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -234,7 +235,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> Buy(string id, Parameters.Shipment.Buy parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/buy", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/buy", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -250,7 +251,7 @@ namespace EasyPost.Services
         {
             Dictionary<string, object> parameters = new() { { "file_format", fileFormat } };
 
-            return await RequestAsync<Shipment>(Method.Get, $"shipments/{id}/label", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Get, $"shipments/{UrlPath.Segment(id)}/label", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -264,7 +265,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> GenerateLabel(string id, Parameters.Shipment.GenerateLabel parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Get, $"shipments/{id}/label", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Get, $"shipments/{UrlPath.Segment(id)}/label", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -280,7 +281,7 @@ namespace EasyPost.Services
         {
             parameters = parameters.Wrap("form");
 
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/forms", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/forms", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -294,7 +295,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> GenerateForm(string id, Parameters.Shipment.GenerateForm parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/forms", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/forms", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -310,7 +311,7 @@ namespace EasyPost.Services
         {
             Dictionary<string, object> parameters = new() { { "amount", amount } };
 
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/insure", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/insure", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -324,7 +325,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> Insure(string id, Parameters.Shipment.Insure parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/insure", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/insure", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -337,7 +338,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> Refund(string id, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/refund", cancellationToken);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/refund", cancellationToken);
         }
 
         /// <summary>
@@ -353,7 +354,7 @@ namespace EasyPost.Services
         {
             parameters ??= new Dictionary<string, object>();
 
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/rerate", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/rerate", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -367,7 +368,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Shipment> RegenerateRates(string id, Parameters.Shipment.RegenerateRates parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/rerate", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/rerate", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -405,7 +406,7 @@ namespace EasyPost.Services
         /// <returns>A <see cref="Shipment"/> object.</returns>
         public async Task<Shipment> BuyLuma(string id, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/luma", cancellationToken, parameters);
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/luma", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -418,7 +419,7 @@ namespace EasyPost.Services
         /// <returns>A <see cref="Shipment"/> object.</returns>
         public async Task<Shipment> BuyLuma(string id, Parameters.Luma.Buy parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Shipment>(Method.Post, $"shipments/{id}/luma", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Shipment>(Method.Post, $"shipments/{UrlPath.Segment(id)}/luma", cancellationToken, parameters.ToDictionary());
         }
 
         #endregion

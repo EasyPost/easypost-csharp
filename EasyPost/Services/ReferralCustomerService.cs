@@ -6,6 +6,7 @@ using EasyPost.Exceptions.API;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -211,7 +212,7 @@ namespace EasyPost.Services
         {
             Dictionary<string, object> parameters = new() { { "user", new Dictionary<string, object> { { "email", email } } } };
 
-            await RequestAsync(Method.Put, $"referral_customers/{referralId}", cancellationToken, parameters);
+            await RequestAsync(Method.Put, $"referral_customers/{UrlPath.Segment(referralId)}", cancellationToken, parameters);
         }
 
         #endregion

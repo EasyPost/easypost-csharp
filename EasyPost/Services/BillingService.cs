@@ -45,7 +45,7 @@ namespace EasyPost.Services
 
             Dictionary<string, object> parameters = new() { { "amount", amount } };
 
-            await RequestAsync(Method.Post, $"{paymentMethod.Endpoint}/{paymentMethod.Id}/charges", cancellationToken, parameters);
+            await RequestAsync(Method.Post, $"{paymentMethod.Endpoint}/{UrlPath.Segment(paymentMethod.Id)}/charges", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace EasyPost.Services
         {
             PaymentMethod paymentMethod = await GetPaymentMethodByPriority(priority, cancellationToken);
 
-            await RequestAsync(Method.Delete, $"{paymentMethod.Endpoint}/{paymentMethod.Id}", cancellationToken);
+            await RequestAsync(Method.Delete, $"{paymentMethod.Endpoint}/{UrlPath.Segment(paymentMethod.Id)}", cancellationToken);
         }
 
         #endregion

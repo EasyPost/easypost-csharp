@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Next Release
+
+- Encodes ids and other path parameters as single URL path segments and throws an `InvalidParameterError` for empty, `.` and `..` values, so an id containing `/` or `..` can no longer redirect a request to a different API resource
+
 ## v7.14.0 (2026-12-08)
 
 - Adds `CommerceType` property to the `Options` API model (closes [682](https://github.com/EasyPost/easypost-csharp/issues/682))

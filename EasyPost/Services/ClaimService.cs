@@ -4,6 +4,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 
 namespace EasyPost.Services
@@ -66,7 +67,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>A <see cref="Claim"/> instance.</returns>
         [CrudOperations.Read]
-        public async Task<Claim> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Claim>(Method.Get, $"claims/{id}", cancellationToken);
+        public async Task<Claim> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Claim>(Method.Get, $"claims/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Refund an <see cref="Claim"/>.
@@ -75,7 +76,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>A <see cref="Claim"/> instance.</returns>
         [CrudOperations.Delete]
-        public async Task<Claim> Cancel(string id, CancellationToken cancellationToken = default) => await RequestAsync<Claim>(Method.Post, $"claims/{id}/cancel", cancellationToken);
+        public async Task<Claim> Cancel(string id, CancellationToken cancellationToken = default) => await RequestAsync<Claim>(Method.Post, $"claims/{UrlPath.Segment(id)}/cancel", cancellationToken);
 
         #endregion
     }

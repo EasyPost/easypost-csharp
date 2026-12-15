@@ -6,6 +6,7 @@ using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
 using EasyPost.Parameters.User;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -71,7 +72,7 @@ namespace EasyPost.Services
                 return await RetrieveMe(cancellationToken);
             }
 
-            return await RequestAsync<User>(Method.Get, $"users/{id}", cancellationToken);
+            return await RequestAsync<User>(Method.Get, $"users/{UrlPath.Segment(id)}", cancellationToken);
         }
 
         /// <summary>
@@ -134,7 +135,7 @@ namespace EasyPost.Services
         public async Task<Brand> UpdateBrand(string id, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
         {
             parameters = parameters.Wrap("brand");
-            return await RequestAsync<Brand>(Method.Put, $"users/{id}/brand", cancellationToken, parameters);
+            return await RequestAsync<Brand>(Method.Put, $"users/{UrlPath.Segment(id)}/brand", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -148,7 +149,7 @@ namespace EasyPost.Services
         [CrudOperations.Create]
         public async Task<Brand> UpdateBrand(string id, Parameters.User.UpdateBrand parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Brand>(Method.Put, $"users/{id}/brand", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Brand>(Method.Put, $"users/{UrlPath.Segment(id)}/brand", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -162,7 +163,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<User> Update(string id, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<User>(Method.Put, $"users/{id}", cancellationToken, parameters);
+            return await RequestAsync<User>(Method.Put, $"users/{UrlPath.Segment(id)}", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -176,7 +177,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<User> Update(string id, Parameters.User.Update parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<User>(Method.Put, $"users/{id}", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<User>(Method.Put, $"users/{UrlPath.Segment(id)}", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -187,7 +188,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>None.</returns>
         [CrudOperations.Delete]
-        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"users/{id}", cancellationToken);
+        public async Task Delete(string id, CancellationToken cancellationToken = default) => await RequestAsync(Method.Delete, $"users/{UrlPath.Segment(id)}", cancellationToken);
 
         #endregion
     }

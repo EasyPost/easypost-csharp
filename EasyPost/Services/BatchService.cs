@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using EasyPost._base;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -98,7 +99,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> AddShipments(string id, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/add_shipments", cancellationToken, parameters);
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/add_shipments", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -109,7 +110,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The requested <see cref="Batch"/>.</returns>
         [CrudOperations.Read]
-        public async Task<Batch> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Batch>(Method.Get, $"batches/{id}", cancellationToken);
+        public async Task<Batch> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Batch>(Method.Get, $"batches/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Add <see cref="Shipment"/>s to a <see cref="Batch"/>.
@@ -122,7 +123,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> AddShipments(string id, Parameters.Batch.AddShipments parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/add_shipments", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/add_shipments", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -165,7 +166,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> Buy(string id, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/buy", cancellationToken);
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/buy", cancellationToken);
         }
 
         /// <summary>
@@ -180,7 +181,7 @@ namespace EasyPost.Services
         public async Task<Batch> GenerateLabel(string id, string fileFormat, CancellationToken cancellationToken = default)
         {
             Dictionary<string, object> parameters = new() { { "file_format", fileFormat } };
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/label", cancellationToken, parameters);
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/label", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -194,7 +195,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> GenerateLabel(string id, Parameters.Batch.GenerateLabel parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/label", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/label", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -209,7 +210,7 @@ namespace EasyPost.Services
         public async Task<Batch> GenerateScanForm(string id, string fileFormat, CancellationToken cancellationToken = default)
         {
             Dictionary<string, object> parameters = new() { { "file_format", fileFormat } };
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/scan_form", cancellationToken, parameters);
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/scan_form", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -223,7 +224,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> GenerateScanForm(string id, Parameters.Batch.GenerateScanForm parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/scan_form", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/scan_form", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -237,7 +238,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> RemoveShipments(string id, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/remove_shipments", cancellationToken, parameters);
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/remove_shipments", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -251,7 +252,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Batch> RemoveShipments(string id, Parameters.Batch.RemoveShipments parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Batch>(Method.Post, $"batches/{id}/remove_shipments", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Batch>(Method.Post, $"batches/{UrlPath.Segment(id)}/remove_shipments", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>

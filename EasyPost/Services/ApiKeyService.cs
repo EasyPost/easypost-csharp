@@ -7,6 +7,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 
 namespace EasyPost.Services
@@ -88,7 +89,7 @@ namespace EasyPost.Services
         [CrudOperations.Delete]
         public async Task Delete(string id, CancellationToken cancellationToken = default)
         {
-            await RequestAsync(Method.Delete, $"api_keys/{id}", cancellationToken);
+            await RequestAsync(Method.Delete, $"api_keys/{UrlPath.Segment(id)}", cancellationToken);
         }
 
         /// <summary>
@@ -98,7 +99,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The updated <see cref="ApiKey"/> object.</returns>
         [CrudOperations.Update]
-        public async Task<ApiKey> Enable(string id, CancellationToken cancellationToken = default) => await RequestAsync<ApiKey>(Method.Post, $"api_keys/{id}/enable", cancellationToken);
+        public async Task<ApiKey> Enable(string id, CancellationToken cancellationToken = default) => await RequestAsync<ApiKey>(Method.Post, $"api_keys/{UrlPath.Segment(id)}/enable", cancellationToken);
 
         /// <summary>
         ///     Disable a child or referral customer API key.
@@ -107,7 +108,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>The updated <see cref="ApiKey"/> object.</returns>
         [CrudOperations.Update]
-        public async Task<ApiKey> Disable(string id, CancellationToken cancellationToken = default) => await RequestAsync<ApiKey>(Method.Post, $"api_keys/{id}/disable", cancellationToken);
+        public async Task<ApiKey> Disable(string id, CancellationToken cancellationToken = default) => await RequestAsync<ApiKey>(Method.Post, $"api_keys/{UrlPath.Segment(id)}/disable", cancellationToken);
 
         #endregion
     }

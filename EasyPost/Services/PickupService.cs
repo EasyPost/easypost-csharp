@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -63,7 +64,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>A <see cref="Pickup"/> object.</returns>
         [CrudOperations.Read]
-        public async Task<Pickup> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Pickup>(Method.Get, $"pickups/{id}", cancellationToken);
+        public async Task<Pickup> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Pickup>(Method.Get, $"pickups/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     List all <see cref="Pickup"/> objects.
@@ -125,7 +126,7 @@ namespace EasyPost.Services
                 { "service", withService },
             };
 
-            return await RequestAsync<Pickup>(Method.Post, $"pickups/{id}/buy", cancellationToken, parameters);
+            return await RequestAsync<Pickup>(Method.Post, $"pickups/{UrlPath.Segment(id)}/buy", cancellationToken, parameters);
         }
 
         /// <summary>
@@ -139,7 +140,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Pickup> Buy(string id, Parameters.Pickup.Buy parameters, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Pickup>(Method.Post, $"pickups/{id}/buy", cancellationToken, parameters.ToDictionary());
+            return await RequestAsync<Pickup>(Method.Post, $"pickups/{UrlPath.Segment(id)}/buy", cancellationToken, parameters.ToDictionary());
         }
 
         /// <summary>
@@ -152,7 +153,7 @@ namespace EasyPost.Services
         [CrudOperations.Update]
         public async Task<Pickup> Cancel(string id, CancellationToken cancellationToken = default)
         {
-            return await RequestAsync<Pickup>(Method.Post, $"pickups/{id}/cancel", cancellationToken);
+            return await RequestAsync<Pickup>(Method.Post, $"pickups/{UrlPath.Segment(id)}/cancel", cancellationToken);
         }
 
         #endregion

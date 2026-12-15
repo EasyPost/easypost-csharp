@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using EasyPost._base;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 
 namespace EasyPost.Services
 {
@@ -32,7 +33,7 @@ namespace EasyPost.Services
         public async Task<FedExAccountValidationResponse> RegisterAddress(string fedexAccountNumber, Parameters.FedExRegistration.RegisterAddress parameters, CancellationToken cancellationToken = default)
         {
             Dictionary<string, object> wrappedParams = parameters.ToDictionary();
-            string endpoint = $"fedex_registrations/{fedexAccountNumber}/address";
+            string endpoint = $"fedex_registrations/{UrlPath.Segment(fedexAccountNumber)}/address";
 
             return await RequestAsync<FedExAccountValidationResponse>(Method.Post, endpoint, cancellationToken, wrappedParams);
         }
@@ -52,7 +53,7 @@ namespace EasyPost.Services
             {
                 { "option", pinMethodOption },
             };
-            string endpoint = $"fedex_registrations/{fedexAccountNumber}/pin";
+            string endpoint = $"fedex_registrations/{UrlPath.Segment(fedexAccountNumber)}/pin";
 
             return await RequestAsync<FedExRequestPinResponse>(Method.Post, endpoint, cancellationToken, wrappedParams);
         }
@@ -67,7 +68,7 @@ namespace EasyPost.Services
         public async Task<FedExAccountValidationResponse> ValidatePin(string fedexAccountNumber, Parameters.FedExRegistration.ValidatePin parameters, CancellationToken cancellationToken = default)
         {
             Dictionary<string, object> wrappedParams = parameters.ToDictionary();
-            string endpoint = $"fedex_registrations/{fedexAccountNumber}/pin/validate";
+            string endpoint = $"fedex_registrations/{UrlPath.Segment(fedexAccountNumber)}/pin/validate";
 
             return await RequestAsync<FedExAccountValidationResponse>(Method.Post, endpoint, cancellationToken, wrappedParams);
         }
@@ -82,7 +83,7 @@ namespace EasyPost.Services
         public async Task<FedExAccountValidationResponse> SubmitInvoice(string fedexAccountNumber, Parameters.FedExRegistration.SubmitInvoice parameters, CancellationToken cancellationToken = default)
         {
             Dictionary<string, object> wrappedParams = parameters.ToDictionary();
-            string endpoint = $"fedex_registrations/{fedexAccountNumber}/invoice";
+            string endpoint = $"fedex_registrations/{UrlPath.Segment(fedexAccountNumber)}/invoice";
 
             return await RequestAsync<FedExAccountValidationResponse>(Method.Post, endpoint, cancellationToken, wrappedParams);
         }

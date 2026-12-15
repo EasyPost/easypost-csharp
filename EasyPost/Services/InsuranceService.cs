@@ -5,6 +5,7 @@ using EasyPost._base;
 using EasyPost.Exceptions.General;
 using EasyPost.Http;
 using EasyPost.Models.API;
+using EasyPost.Utilities.Internal;
 using EasyPost.Utilities.Internal.Attributes;
 using EasyPost.Utilities.Internal.Extensions;
 
@@ -105,7 +106,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>An <see cref="Insurance"/> instance.</returns>
         [CrudOperations.Read]
-        public async Task<Insurance> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Insurance>(Method.Get, $"insurances/{id}", cancellationToken);
+        public async Task<Insurance> Retrieve(string id, CancellationToken cancellationToken = default) => await RequestAsync<Insurance>(Method.Get, $"insurances/{UrlPath.Segment(id)}", cancellationToken);
 
         /// <summary>
         ///     Refund an <see cref="Insurance"/>.
@@ -115,7 +116,7 @@ namespace EasyPost.Services
         /// <param name="cancellationToken"><see cref="CancellationToken"/> to use for the HTTP request.</param>
         /// <returns>An <see cref="Insurance"/> instance.</returns>
         [CrudOperations.Read]
-        public async Task<Insurance> Refund(string id, CancellationToken cancellationToken = default) => await RequestAsync<Insurance>(Method.Post, $"insurances/{id}/refund", cancellationToken);
+        public async Task<Insurance> Refund(string id, CancellationToken cancellationToken = default) => await RequestAsync<Insurance>(Method.Post, $"insurances/{UrlPath.Segment(id)}/refund", cancellationToken);
 
         #endregion
     }
